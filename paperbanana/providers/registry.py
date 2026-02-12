@@ -33,8 +33,16 @@ class ProviderRegistry:
                 api_key=settings.openrouter_api_key,
                 model=settings.vlm_model,
             )
+        elif provider == "bedrock":
+            from paperbanana.providers.vlm.bedrock import BedrockVLM
+
+            return BedrockVLM(
+                model=settings.vlm_model,
+                region=getattr(settings, "aws_region", "us-west-2"),
+                profile_name=getattr(settings, "aws_profile", None),
+            )
         else:
-            raise ValueError(f"Unknown VLM provider: {provider}. Available: gemini, openrouter")
+            raise ValueError(f"Unknown VLM provider: {provider}. Available: gemini, openrouter, bedrock")
 
     @staticmethod
     def create_image_gen(settings: Settings) -> ImageGenProvider:
@@ -56,7 +64,15 @@ class ProviderRegistry:
                 api_key=settings.openrouter_api_key,
                 model=settings.image_model,
             )
+        elif provider == "bedrock_titan":
+            from paperbanana.providers.image_gen.bedrock_titan import BedrockTitanImageGen
+
+            return BedrockTitanImageGen(
+                model=settings.image_model,
+                region=getattr(settings, "aws_region", "us-west-2"),
+                profile_name=getattr(settings, "aws_profile", None),
+            )
         else:
             raise ValueError(
-                f"Unknown image provider: {provider}. Available: google_imagen, openrouter_imagen"
+                f"Unknown image provider: {provider}. Available: google_imagen, openrouter_imagen, bedrock_titan"
             )

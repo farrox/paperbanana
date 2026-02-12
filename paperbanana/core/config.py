@@ -74,6 +74,10 @@ class Settings(BaseSettings):
     # API Keys (loaded from environment)
     google_api_key: Optional[str] = Field(default=None, alias="GOOGLE_API_KEY")
     openrouter_api_key: Optional[str] = Field(default=None, alias="OPENROUTER_API_KEY")
+    
+    # AWS Settings (for Bedrock)
+    aws_region: str = Field(default="us-west-2", alias="AWS_REGION")
+    aws_profile: Optional[str] = Field(default=None, alias="AWS_PROFILE")
 
     # SSL
     skip_ssl_verification: bool = Field(default=False, alias="SKIP_SSL_VERIFICATION")

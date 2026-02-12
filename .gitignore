@@ -26,6 +26,7 @@ Thumbs.db
 # Outputs and generated images
 outputs/
 run_*/
+temp/
 *.png
 *.jpg
 *.jpeg

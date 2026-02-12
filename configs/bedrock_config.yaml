@@ -1,0 +1,24 @@
+# PaperBanana Configuration for Amazon Bedrock
+# Use Claude for VLM tasks and Titan for image generation
+
+vlm:
+  provider: bedrock
+  model: anthropic.claude-3-5-sonnet-20241022-v2:0  # Claude 3.5 Sonnet v2
+
+image:
+  provider: bedrock_titan
+  model: amazon.titan-image-generator-v2:0  # Titan Image Generator G1 v2
+
+pipeline:
+  num_retrieval_examples: 10
+  refinement_iterations: 3
+  output_resolution: "2k"
+
+reference:
+  path: data/reference_sets
+  guidelines_path: data/guidelines
+
+output:
+  dir: outputs
+  save_iterations: true
+  save_metadata: true

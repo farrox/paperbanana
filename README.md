@@ -43,10 +43,13 @@ An agentic framework for generating publication-quality academic diagrams and st
 
 ## Quick Start
 
+> **📖 For detailed setup instructions, see [SETUP.md](SETUP.md)**
+
 ### Prerequisites
 
 - Python 3.10+
-- A Google Gemini API key (available at no cost from [Google AI Studio](https://makersuite.google.com/app/apikey))
+- **Option A**: Google Gemini API key (free from [Google AI Studio](https://makersuite.google.com/app/apikey))
+- **Option B**: AWS account with Bedrock access (for Amazon employees)
 
 ### Step 1: Install
 
