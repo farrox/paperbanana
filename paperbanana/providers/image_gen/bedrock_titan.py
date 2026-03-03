@@ -95,22 +95,19 @@ class BedrockTitanImageGen(ImageGenProvider):
             else:
                 prompt = prompt[:MAX_PROMPT_LENGTH]
         
-        # Constrain dimensions
-        if width > MAX_DIMENSION:
-            logger.warning(
-                "Width exceeds Titan max, adjusting",
-                requested=width,
-                max=MAX_DIMENSION
-            )
-            width = MAX_DIMENSION
+        # Constrain dimensions to Titan's supported sizes
+        # Titan supports: 320-1408 in multiples of 64, but only specific pairs
+        TITAN_SUPPORTED = [512, 768, 1024]
         
-        if height > MAX_DIMENSION:
-            logger.warning(
-                "Height exceeds Titan max, adjusting",
-                requested=height,
-                max=MAX_DIMENSION
-            )
-            height = MAX_DIMENSION
+        if width > 1024:
+            width = 1024
+        elif width not in TITAN_SUPPORTED:
+            width = min(TITAN_SUPPORTED, key=lambda x: abs(x - width))
+            
+        if height > 1024:
+            height = 1024
+        elif height not in TITAN_SUPPORTED:
+            height = min(TITAN_SUPPORTED, key=lambda x: abs(x - height))
 
         # Build request body for Titan Image Generator
         body = {
