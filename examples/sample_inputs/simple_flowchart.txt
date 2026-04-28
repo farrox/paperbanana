@@ -1,0 +1,8 @@
+A simple 4-step data processing pipeline flowchart:
+
+Step 1: Data Collection - Gather raw data from sensors
+Step 2: Data Cleaning - Remove noise and outliers  
+Step 3: Model Training - Train machine learning model
+Step 4: Deployment - Deploy model to production
+
+Each step flows sequentially to the next with arrows.
